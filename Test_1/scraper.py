@@ -7,7 +7,7 @@ import requests
 from bs4 import BeautifulSoup
 from markdownify import markdownify
 
-TARGET_ARTICLE_COUNT = 399
+TARGET_ARTICLE_COUNT = 50
 
 API_URL = "https://support.optisigns.com/api/v2/help_center/articles.json"
 REQUEST_TIMEOUT = 20
