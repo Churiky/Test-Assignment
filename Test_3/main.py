@@ -52,21 +52,28 @@ def save_state(state, state_path=STATE_FILE):
     os.replace(temp_path, state_path)
 
 
+def canonicalize_article_url(url):
+    parsed = urlparse(url.strip())
+    return f"{parsed.scheme.lower()}://{parsed.netloc.lower()}{parsed.path.rstrip('/')}"
+
+
 def extract_article_metadata(filepath):
     with open(filepath, "r", encoding="utf-8") as handle:
         content = handle.read()
     content_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
     url_match = re.search(r"^Article URL:\s*(.+)$", content, re.MULTILINE)
     article_url = url_match.group(1).strip() if url_match else ""
-    article_id = None
+    canonical_url = canonicalize_article_url(article_url) if article_url else ""
+    article_id = ""
     if article_url:
         path = urlparse(article_url).path
         id_match = re.search(r"/articles/(\d+)", path)
         if id_match:
             article_id = id_match.group(1)
-    identifier = article_id or article_url or os.path.basename(filepath)
+    identifier = canonical_url or article_id or os.path.basename(filepath)
     return {
         "identifier": identifier,
+        "article_id": article_id,
         "content_hash": content_hash,
         "article_url": article_url,
         "filepath": filepath,
@@ -120,6 +127,7 @@ def sync_articles(
     for filepath in md_files:
         meta = extract_article_metadata(filepath)
         identifier = meta["identifier"]
+        article_id = meta["article_id"]
         content_hash = meta["content_hash"]
         article_url = meta["article_url"]
 
@@ -141,12 +149,14 @@ def sync_articles(
             updated_count += 1
 
         try:
+            new_doc_id = upload_fn(client, filepath, store_id)
             if status == "UPDATED":
                 old_doc_id = existing.get("vector_store_document_id")
-                delete_fn(client, old_doc_id)
+                if old_doc_id and old_doc_id != new_doc_id:
+                    delete_fn(client, old_doc_id)
 
-            new_doc_id = upload_fn(client, filepath, store_id)
             articles_state[identifier] = {
+                "article_id": article_id,
                 "content_hash": content_hash,
                 "vector_store_document_id": new_doc_id,
                 "article_url": article_url,
