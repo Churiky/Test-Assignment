@@ -70,4 +70,6 @@ Only new and updated documents go to the Gemini File Search Store. The sync stat
 
 ## Daily Job Execution
 
-![GitHub Actions Daily Article Sync successful execution](assets/daily-job-success.png)
+![GitHub Actions Daily Article Sync successful execution](assets/daily-job-succes.png)
+
+![GitHub Actions Daily Article Sync execution logs](assets/daily-job-logs.png)
