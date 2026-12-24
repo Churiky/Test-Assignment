@@ -2195,6 +2195,54 @@
       "content_hash": "168c8a88b4b99ddffaba38467b64e7e147435e13df62fdeacd87d71fd0405be9",
       "vector_store_document_id": "fileSearchStores/optibotknowledgebase-8hqjchmy1u4n/documents/settingupauditloggingmd-rvj5lzpygzq2",
       "article_url": "https://support.optisigns.com/hc/en-us/articles/4403332894867-Setting-Up-Audit-Logging"
+    },
+    "https://support.optisigns.com/hc/en-us/articles/57645638683411-The-New-Designer-Complete-Feature-Guide": {
+      "article_id": "57645638683411",
+      "content_hash": "18ab9e076bae00e4a1c93d3c19d3ff854f0ccac736d69adf7077588a1ee7c8e5",
+      "vector_store_document_id": "fileSearchStores/optibotknowledgebase-8hqjchmy1u4n/documents/thenewdesignercompletefeatu-5rsdas480pnv",
+      "article_url": "https://support.optisigns.com/hc/en-us/articles/57645638683411-The-New-Designer-Complete-Feature-Guide"
+    },
+    "https://support.optisigns.com/hc/en-us/articles/43657735780627-User-Management-Example-Chain-Restaurant-or-Retail-Store-with-Multiple-Locations": {
+      "article_id": "43657735780627",
+      "content_hash": "317dfe4a6a1a282577738f9972c383db6067361b5fc39f745cc4fb04292c1c36",
+      "vector_store_document_id": "fileSearchStores/optibotknowledgebase-8hqjchmy1u4n/documents/usermanagementexamplechainr-te5eqngcc9zd",
+      "article_url": "https://support.optisigns.com/hc/en-us/articles/43657735780627-User-Management-Example-Chain-Restaurant-or-Retail-Store-with-Multiple-Locations"
+    },
+    "https://support.optisigns.com/hc/en-us/articles/44890229616403-Using-an-Enterprise-Network-802-1x-with-OptiSigns": {
+      "article_id": "44890229616403",
+      "content_hash": "c448847173d91b5d45a1970ffd13a298c7da333f5b36956116752ecbaf4241a4",
+      "vector_store_document_id": "fileSearchStores/optibotknowledgebase-8hqjchmy1u4n/documents/usinganenterprisenetwork802-g6m5jbs2q7me",
+      "article_url": "https://support.optisigns.com/hc/en-us/articles/44890229616403-Using-an-Enterprise-Network-802-1x-with-OptiSigns"
+    },
+    "https://support.optisigns.com/hc/en-us/articles/55669121864979-Using-the-Flight-Schedule-App": {
+      "article_id": "55669121864979",
+      "content_hash": "bb6a6ce9155c165ec76ffc892d0fc7a24c24e0e9b97a4ffc67fefa3359ef78bf",
+      "vector_store_document_id": "fileSearchStores/optibotknowledgebase-8hqjchmy1u4n/documents/usingtheflightscheduleappmd-7iedbyeq3vzl",
+      "article_url": "https://support.optisigns.com/hc/en-us/articles/55669121864979-Using-the-Flight-Schedule-App"
+    },
+    "https://support.optisigns.com/hc/en-us/articles/53095698149011-Using-the-Japan-Earthquake-App": {
+      "article_id": "53095698149011",
+      "content_hash": "41e263d9701c78f0fe30fdc2b5d9bf14332fb2667a2e3e52f83523c03622a5a0",
+      "vector_store_document_id": "fileSearchStores/optibotknowledgebase-8hqjchmy1u4n/documents/usingthejapanearthquakeappm-wr2ulukapgq5",
+      "article_url": "https://support.optisigns.com/hc/en-us/articles/53095698149011-Using-the-Japan-Earthquake-App"
+    },
+    "https://support.optisigns.com/hc/en-us/articles/55640830295187-Using-the-Japan-Transit-App": {
+      "article_id": "55640830295187",
+      "content_hash": "4cac01d4fbdc2820d25dcd55944a8619efe9241949df0d902aeaf16696ca6ae4",
+      "vector_store_document_id": "fileSearchStores/optibotknowledgebase-8hqjchmy1u4n/documents/usingthejapantransitappmd-eaz5b3ea6vcv",
+      "article_url": "https://support.optisigns.com/hc/en-us/articles/55640830295187-Using-the-Japan-Transit-App"
+    },
+    "https://support.optisigns.com/hc/en-us/articles/55709616003219-Using-the-X-Social-App-Add-On": {
+      "article_id": "55709616003219",
+      "content_hash": "45e403e1924e703b6c456058373d7862a138fcb3599ab0744a5e760234eb02d2",
+      "vector_store_document_id": "fileSearchStores/optibotknowledgebase-8hqjchmy1u4n/documents/usingthexsocialappaddonmd-zdui4x1d6de7",
+      "article_url": "https://support.optisigns.com/hc/en-us/articles/55709616003219-Using-the-X-Social-App-Add-On"
+    },
+    "https://support.optisigns.com/hc/en-us/articles/53216900345875-What-Access-Does-OptiSigns-Have-to-My-Account-and-Devices": {
+      "article_id": "53216900345875",
+      "content_hash": "0b90c657d03a2407b38d0a1885fb50096d824b75bd8575e41374279e4f332f58",
+      "vector_store_document_id": "fileSearchStores/optibotknowledgebase-8hqjchmy1u4n/documents/whataccessdoesoptisignshave-n14yfbqyjes2",
+      "article_url": "https://support.optisigns.com/hc/en-us/articles/53216900345875-What-Access-Does-OptiSigns-Have-to-My-Account-and-Devices"
     }
   },
   "store_id": "fileSearchStores/optibotknowledgebase-8hqjchmy1u4n"
