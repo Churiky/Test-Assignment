@@ -1,50 +1,73 @@
-# Daily OptiSigns Article Sync
+# OptiBot — OptiSigns Support Assistant & Daily Sync
 
-This job keeps the Gemini File Search Store in sync with OptiSigns support articles without re-uploading unchanged pages every day.
+OptiBot answers OptiSigns customer questions using official Help Center articles and includes source URL citations in every reply.
 
-## 1. Setup
+## Project Structure
 
-1. Install Python dependencies from the project root:
-   ```bash
-   pip install -r Test_1/requirements.txt python-dotenv google-genai
-   ```
-2. Create a `.env` file at the project root (see `Test_3/.env.sample`) and set your key:
-   ```env
-   GEMINI_API_KEY=your_gemini_api_key_here
-   ```
+- `Test_1/`: Scrapes OptiSigns support articles and converts HTML into clean Markdown.
+- `Test_2/`: Uploads Markdown documents to the Gemini File Search Store via the API.
+- `Test_3/`: Runs the daily scraper pipeline, SHA-256 change detection, and incremental Vector Store sync.
+- `assets/`: Project demonstration screenshots.
+- `.github/workflows/`: Daily GitHub Actions workflow.
 
-## 2. Run Locally
+## Technologies
 
-From the project root:
+Python, Requests, BeautifulSoup, Markdownify, Google Gemini API (`google-genai`), Docker, and GitHub Actions.
+
+## Setup
+
+Install dependencies from the project root:
+
+```bash
+pip install -r Test_1/requirements.txt python-dotenv google-genai
+```
+
+Create a root `.env` file from `.env.example` and add your Gemini API key (and optionally an existing File Search Store ID):
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_FILE_SEARCH_STORE_ID=
+```
+
+If `GEMINI_FILE_SEARCH_STORE_ID` is left empty, the first run creates a new File Search Store automatically and saves its ID to `Test_2/store_config.json` for reuse. Never commit `.env` or expose API credentials.
+
+## Running Locally
+
+Run the daily sync pipeline:
 
 ```bash
 python Test_3/main.py
 ```
 
-The script scrapes `support.optisigns.com`, hashes each Markdown file with SHA-256, compares against `Test_3/article_state.json`, replaces any updated document in the store, uploads only new or changed articles, and prints the sync summary before exiting.
+The script scrapes the articles, checks for content changes, uploads only what changed, and updates the local state file.
 
-## 3. Build and Run with Docker
+To build and run with Docker from the project root:
 
-From the project root:
-
-```bash
+```powershell
 docker build -f Test_3/Dockerfile -t daily-article-sync .
-docker run --rm -e GEMINI_API_KEY=<YOUR_KEY> -v "${PWD}/Test_3:/app/Test_3" daily-article-sync
+docker run --rm --env-file .env -v "${PWD}/Test_3:/app/Test_3" daily-article-sync
 ```
 
-`.env` is excluded via `.dockerignore` and never baked into the image. Mounting `Test_3` preserves `Test_3/article_state.json` across runs.
+## Daily Job Deployment
 
-## 4. How the Daily Job Works
+GitHub Actions runs the Daily Article Sync workflow every day at 09:00 Vietnam time (UTC+7), using the UTC cron schedule `0 2 * * *`, and also supports manual runs.
 
-`.github/workflows/daily_job.yml` runs on `ubuntu-latest` once a day at **09:00 Asia/Ho_Chi_Minh (UTC+7)** using the UTC cron `0 2 * * *` (GitHub Actions schedules run in UTC and may start a few minutes late under load). You can also trigger it manually from the Actions tab via `workflow_dispatch`.
+The scraper checks up to 50 published articles and compares SHA-256 hashes alongside canonical article URLs to spot changes:
 
-Each run builds the Docker image, executes `Test_3/main.py` once using `secrets.GEMINI_API_KEY`, and commits any changes to `Test_3/article_state.json` back to `main`.
+- **Added**: Newly discovered articles.
+- **Updated**: Existing articles with changed content.
+- **Skipped**: Unchanged articles.
 
-## 5. Logs & Last Run
+Only new and updated documents go to the Gemini File Search Store. The sync state lives in [`Test_3/article_state.json`](Test_3/article_state.json).
 
-- **Job logs**: https://github.com/Churiky/Test-Assignment/actions
-- **Synced state**: [article_state.json](article_state.json) (not yet triggered in GitHub Actions; link to the first run log can be added after the initial manual dispatch).
+- **Source:** [OptiSigns Help Center](https://support.optisigns.com/)
+- **Repository:** [GitHub Repository](https://github.com/Churiky/Test-Assignment)
+- **Daily Job Logs:** [GitHub Actions](https://github.com/Churiky/Test-Assignment/actions)
 
-## 6. Assistant Screenshot
+## OptiBot Assistant Demo
 
-Pending manual addition: no Part 2 assistant screenshot file exists in the repository yet. Add your screenshot showing a sample answer with cited URLs here once captured.
+![OptiBot answering a support question with citations](assets/optibot-demo.png)
+
+## Daily Job Execution
+
+![GitHub Actions Daily Article Sync successful execution](assets/daily-job-success.png)

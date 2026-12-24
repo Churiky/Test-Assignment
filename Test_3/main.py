@@ -32,17 +32,38 @@ def load_environment():
         raise RuntimeError("Missing required GEMINI_API_KEY environment variable.")
 
 
-def load_state(state_path=STATE_FILE):
+def state_matches_store(data, store_id):
+    if not store_id:
+        return True
+    recorded_store = (data.get("store_id") or "").strip()
+    if recorded_store:
+        return recorded_store == store_id
+    articles = data.get("articles", {})
+    if not articles:
+        return True
+    prefix = f"{store_id}/documents/"
+    return all(
+        (entry.get("vector_store_document_id") or "").startswith(prefix)
+        for entry in articles.values()
+        if isinstance(entry, dict)
+    )
+
+
+def load_state(state_path=STATE_FILE, store_id=None):
     if not os.path.exists(state_path):
-        return {"articles": {}}
+        return {"store_id": store_id or "", "articles": {}}
     try:
         with open(state_path, "r", encoding="utf-8") as handle:
             data = json.load(handle)
         if isinstance(data, dict) and isinstance(data.get("articles"), dict):
+            if store_id and not state_matches_store(data, store_id):
+                return {"store_id": store_id, "articles": {}}
+            if store_id and not data.get("store_id"):
+                data["store_id"] = store_id
             return data
     except (OSError, ValueError):
         pass
-    return {"articles": {}}
+    return {"store_id": store_id or "", "articles": {}}
 
 
 def save_state(state, state_path=STATE_FILE):
@@ -101,19 +122,21 @@ def sync_articles(
     client=None,
     upload_fn=None,
     delete_fn=None,
-    store_id=Upload.STORE_ID,
+    store_id=None,
     sleep_seconds=1.0,
 ):
     if articles_dir is None:
         articles_dir = scraper.ARTICLES_DIR
     if client is None:
         client = genai.Client()
+    if store_id is None:
+        store_id = Upload.resolve_store_id(client)
     if upload_fn is None:
         upload_fn = Upload.upload_single_file
     if delete_fn is None:
         delete_fn = delete_old_document
 
-    state = load_state(state_path)
+    state = load_state(state_path, store_id=store_id)
     articles_state = state["articles"]
 
     md_files = sorted(glob.glob(os.path.join(articles_dir, "*.md")))

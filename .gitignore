@@ -1,4 +1,5 @@
 .env
+Test_2/store_config.json
 **/.env
 __pycache__/
 *.py[cod]
